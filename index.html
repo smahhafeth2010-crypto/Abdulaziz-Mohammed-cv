@@ -3,227 +3,186 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#10233f">
     <title>السيرة الذاتية | عبد العزيز حفظ الله</title>
-
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-
     <style>
         :root {
-            --primary: #0f172a;
-            --secondary: #3b82f6;
-            --accent: #f59e0b;
-            --bg: #f8fafc;
-            --card: #ffffff;
-            --text: #1e293b;
-            --muted: #64748b;
-            --border: #e2e8f0;
+            color-scheme: light;
+            --ink: #16263d;
+            --navy: #10233f;
+            --blue: #2878a5;
+            --teal: #3a9b91;
+            --gold: #d7ad64;
+            --paper: #f3f6f8;
+            --card: #fff;
+            --text: #25364b;
+            --muted: #63748a;
+            --line: #dce5eb;
             --radius: 20px;
-            --shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+            --shadow: 0 12px 32px rgba(21, 47, 72, .075);
         }
-
         body.dark {
-            --bg: #020617;
-            --card: #0f172a;
-            --text: #f1f5f9;
-            --muted: #94a3b8;
-            --border: #1e293b;
-            --shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+            color-scheme: dark;
+            --ink: #eef5fc; --navy: #101d30; --blue: #78b9df; --teal: #74cabc;
+            --gold: #e1bd79; --paper: #111c2b; --card: #18263a; --text: #e3ebf4;
+            --muted: #afbdcc; --line: #2d4056; --shadow: 0 14px 36px rgba(0,0,0,.22);
         }
-
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-        html { scroll-behavior: smooth; }
+        * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; scroll-padding-top: 88px; }
         body {
-            font-family: 'Cairo', sans-serif;
-            background: var(--bg);
-            color: var(--text);
-            line-height: 1.8;
-            font-size: 18px; /* تكبير حجم الخط الأساسي */
-            transition: 0.3s;
+            margin: 0; background: var(--paper); color: var(--text);
+            font-family: 'Cairo', Tahoma, Arial, sans-serif; font-size: 16px; line-height: 1.85;
+            transition: background-color .25s, color .25s;
         }
-
-        /* شريط التنقل */
+        a { color: inherit; }
+        button, a { -webkit-tap-highlight-color: transparent; }
+        :focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+        .skip-link { position: absolute; top: -80px; right: 16px; z-index: 4000; padding: 8px 14px; background: var(--card); border-radius: 8px; }
+        .skip-link:focus { top: 10px; }
         nav {
-            position: sticky; top: 0; z-index: 1000;
-            background: rgba(15, 23, 42, 0.9); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
-            padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.1);
+            position: sticky; top: 0; z-index: 1000; background: rgba(16,35,63,.96);
+            -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255,255,255,.12); box-shadow: 0 4px 18px rgba(9,25,45,.12);
         }
-        nav ul { display: flex; justify-content: center; gap: 15px; list-style: none; flex-wrap: wrap; }
-        nav a {
-            color: #fff; text-decoration: none; padding: 8px 15px;
-            font-weight: 600; font-size: 0.95rem; transition: 0.3s; border-radius: 12px;
-        }
-        nav a:hover { background: var(--secondary); }
-
-        /* الأزرار العائمة */
-        .f-btn {
-            position: fixed; width: 55px; height: 55px; border-radius: 50%;
-            background: var(--card); color: var(--secondary); border: 1px solid var(--border);
-            cursor: pointer; z-index: 2000; display: flex; align-items: center; 
-            justify-content: center; font-size: 22px; box-shadow: var(--shadow); transition: 0.3s;
-        }
-        .theme-btn { top: 80px; left: 20px; }
-        #topBtn { bottom: 25px; left: 20px; }
-        .f-btn:hover { transform: scale(1.1); background: var(--secondary); color: white; }
-
-        /* الهيدر */
-        header {
-            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
-            padding: 80px 20px; text-align: center; color: white;
-            border-bottom-left-radius: 50px; border-bottom-right-radius: 50px;
-        }
-        header img {
-            width: 180px; height: 180px; border-radius: 50%;
-            border: 5px solid rgba(255,255,255,0.1); object-fit: cover;
-            margin-bottom: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.3);
-        }
-        header h1 { font-size: 2.8rem; font-weight: 900; margin-bottom: 10px; }
-        .subtitle { font-size: 1.3rem; color: var(--secondary); font-weight: 700; }
-
-        /* الحاويات */
-        .container { max-width: 1100px; margin: -40px auto 50px; padding: 0 20px; }
-        .card {
-            background: var(--card); border-radius: var(--radius);
-            padding: 45px; margin-bottom: 30px; border: 1px solid var(--border);
-            box-shadow: var(--shadow);
-        }
-        .section-title { display: flex; align-items: center; gap: 15px; margin-bottom: 30px; }
-        .section-title i { font-size: 30px; color: var(--secondary); }
-        .section-title h2 { font-size: 32px; font-weight: 800; border-right: 4px solid var(--secondary); padding-right: 15px; }
-
-        /* القوائم والشبكة */
-        .grid-info { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
-        .info-box {
-            padding: 25px; background: var(--bg); border-radius: 15px;
-            border-right: 5px solid var(--secondary); transition: 0.3s;
-        }
-        .info-box:hover { transform: translateY(-5px); background: var(--card); box-shadow: var(--shadow); }
-        .info-box i { font-size: 24px; color: var(--secondary); margin-bottom: 10px; }
-        .info-box label { display: block; font-size: 0.9rem; color: var(--muted); font-weight: 700; }
-        .info-box strong { font-size: 1.1rem; word-break: break-all; }
-
-        /* المهارات */
-        .skills-list { display: flex; flex-wrap: wrap; gap: 12px; }
-        .skill-item {
-            padding: 10px 25px; background: rgba(59, 130, 246, 0.1);
-            color: var(--secondary); border-radius: 50px; font-weight: 700;
-            border: 1px solid rgba(59, 130, 246, 0.2);
-        }
-
-        /* معرض الشهادات */
-        .cert-gallery {
-            display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px;
-        }
-        .cert-item { display: none; text-align: center; animation: fadeIn 0.5s ease forwards; }
+        nav ul { max-width: 1160px; margin: auto; padding: 9px 20px; display: flex; align-items: center; justify-content: center; gap: 8px; list-style: none; overflow-x: auto; scrollbar-width: thin; }
+        nav a { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; padding: 8px 12px; border-radius: 10px; color: #f5f8fb; text-decoration: none; font-size: .88rem; font-weight: 700; transition: background .2s, color .2s; }
+        nav a:hover { background: rgba(116,202,188,.16); color: #bde9df; }
+        nav i { color: #a7d5d2; }
+        .f-btn { position: fixed; z-index: 1500; width: 46px; height: 46px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 50%; background: var(--card); color: var(--blue); box-shadow: var(--shadow); cursor: pointer; transition: transform .2s, background .2s; }
+        .f-btn:hover { transform: translateY(-2px); background: var(--paper); }
+        .theme-btn { top: 82px; left: 18px; }
+        #topBtn { display: none; bottom: 22px; left: 18px; }
+        .hero { position: relative; overflow: hidden; isolation: isolate; padding: 64px 22px 94px; color: #fff; text-align: center; background: linear-gradient(125deg,#10233f 5%,#183d5b 62%,#226e79 115%); }
+        .hero::before, .hero::after { content: ''; position: absolute; z-index: -1; border: 1px solid rgba(255,255,255,.09); border-radius: 50%; }
+        .hero::before { width: 390px; height: 390px; top: -255px; right: -120px; }
+        .hero::after { width: 290px; height: 290px; bottom: -220px; left: -60px; }
+        .hero-inner { max-width: 850px; margin: auto; }
+        .portrait { width: 144px; height: 144px; display: block; margin: 0 auto 18px; object-fit: cover; border: 4px solid rgba(255,255,255,.72); border-radius: 50%; box-shadow: 0 12px 34px rgba(0,0,0,.26); }
+        .hero h1 { margin: 0; color: #fff; font-size: clamp(2rem,5vw,3.15rem); line-height: 1.35; font-weight: 900; letter-spacing: -.035em; }
+        .subtitle { margin-top: 12px; color: #cce9ea; font-size: clamp(1rem,2.5vw,1.22rem); font-weight: 700; }
+        .hero-rule { display: block; width: 56px; height: 3px; margin: 21px auto 0; border-radius: 9px; background: var(--gold); }
+        main.container { width: min(1080px, 100%); margin: -38px auto 56px; padding: 0 22px; position: relative; z-index: 1; }
+        .card { margin: 0 0 22px; padding: clamp(22px,4vw,38px); border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); box-shadow: var(--shadow); }
+        .section-title { display: flex; align-items: center; gap: 13px; margin: 0 0 24px; }
+        .section-title i { flex: 0 0 42px; width: 42px; height: 42px; display: grid; place-items: center; border-radius: 13px; color: var(--blue); background: color-mix(in srgb, var(--blue) 11%, transparent); font-size: 19px; }
+        .section-title h2 { margin: 0; padding-right: 13px; border-right: 3px solid var(--teal); color: var(--ink); font-size: clamp(1.28rem,3vw,1.65rem); font-weight: 800; line-height: 1.45; }
+        .profile-text { max-width: 900px; margin: 0; color: var(--text); text-align: start; line-height: 2.05; }
+        .grid-info { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,245px),1fr)); gap: 15px; }
+        .info-box { min-width: 0; padding: 18px 20px; border: 1px solid var(--line); border-right: 3px solid var(--teal); border-radius: 14px; background: var(--paper); transition: transform .2s, border-color .2s; }
+        .info-box:hover { transform: translateY(-2px); border-right-color: var(--gold); }
+        .info-box i { display: block; margin-bottom: 7px; color: var(--blue); font-size: 19px; }
+        .info-box label { display: block; margin-bottom: 3px; color: var(--muted); font-size: .84rem; font-weight: 700; }
+        .info-box strong { display: block; color: var(--ink); font-size: 1rem; font-weight: 800; overflow-wrap: anywhere; }
+        #experience .grid-info { grid-template-columns: 1fr; gap: 13px; }
+        .job-card { position: relative; padding: 19px 22px 18px 18px; border: 1px solid var(--line); border-radius: 14px; background: var(--paper); }
+        .job-card::before { content: ''; position: absolute; right: -1px; top: 19px; bottom: 19px; width: 3px; border-radius: 5px; background: var(--teal); }
+        .job-company { display: block; color: var(--ink); font-size: 1.12rem; font-weight: 800; }
+        .job-date { display: block; margin: 2px 0 5px; color: var(--blue); font-size: .94rem; font-weight: 800; direction: rtl; }
+        .job-role { display: block; color: var(--text); font-weight: 600; }
+        .skills-list { display: flex; flex-wrap: wrap; gap: 10px; }
+        .skill-item { display: inline-flex; align-items: center; padding: 8px 14px; border: 1px solid color-mix(in srgb,var(--blue) 28%,var(--line)); border-radius: 999px; background: color-mix(in srgb,var(--blue) 8%,var(--card)); color: var(--ink); font-size: .91rem; font-weight: 700; }
+        .cert-gallery { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,205px),1fr)); gap: 15px; }
+        .cert-item { display: none; min-width: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 15px; background: var(--card); animation: fadeIn .32s ease both; }
         .cert-item.visible { display: block; }
-        .cert-thumb {
-            width: 100%; height: 160px; object-fit: cover; border-radius: 15px;
-            cursor: pointer; border: 2px solid var(--border); transition: 0.3s;
+        .cert-thumb { width: 100%; height: 166px; display: block; object-fit: cover; background: var(--paper); cursor: zoom-in; transition: transform .25s, filter .25s; }
+        .cert-thumb:hover { transform: scale(1.025); filter: saturate(1.08); }
+        .cert-label { min-height: 54px; margin: 0; padding: 10px 12px; display: grid; place-items: center; color: var(--text); text-align: center; font-size: .88rem; font-weight: 700; line-height: 1.6; }
+        #loadMoreBtn { display: block; margin: 23px auto 0; padding: 10px 21px; border: 0; border-radius: 999px; background: var(--navy); color: #fff; font: inherit; font-size: .9rem; font-weight: 800; cursor: pointer; transition: background .2s, transform .2s; }
+        #loadMoreBtn:hover { transform: translateY(-1px); background: var(--blue); }
+        .modal { display: none; position: fixed; inset: 0; z-index: 3000; align-items: center; justify-content: center; padding: 22px; background: rgba(5,13,23,.94); }
+        .modal.open { display: flex; }
+        .modal img { max-width: min(100%,1100px); max-height: 86vh; border-radius: 10px; object-fit: contain; box-shadow: 0 16px 45px rgba(0,0,0,.35); }
+        .close-modal { position: absolute; top: 13px; left: 18px; width: 46px; height: 46px; display: grid; place-items: center; border: 1px solid rgba(255,255,255,.35); border-radius: 50%; background: rgba(255,255,255,.08); color: #fff; font-size: 30px; line-height: 1; cursor: pointer; }
+        footer { padding: 34px 20px 25px; background: #10233f; color: #fff; text-align: center; }
+        .social-row { display: flex; justify-content: center; gap: 12px; margin-bottom: 16px; }
+        .social-link { width: 46px; height: 46px; display: grid; place-items: center; border: 1px solid rgba(255,255,255,.15); border-radius: 14px; background: rgba(255,255,255,.07); color: #fff; font-size: 19px; text-decoration: none; transition: transform .2s,background .2s; }
+        .social-link:hover { transform: translateY(-2px); background: #2878a5; }
+        footer p { margin: 0; color: #d2dce8; font-size: .87rem; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(7px); } to { opacity: 1; transform: translateY(0); } }
+        @media (max-width: 700px) {
+            nav ul { justify-content: flex-start; gap: 3px; padding: 8px 12px; }
+            nav a { gap: 6px; padding: 8px 10px; font-size: .82rem; }
+            .hero { padding: 45px 18px 72px; }
+            .portrait { width: 124px; height: 124px; }
+            main.container { padding: 0 13px; margin-top: -30px; }
+            .card { margin-bottom: 15px; border-radius: 16px; }
+            .section-title { margin-bottom: 18px; }
+            .section-title i { flex-basis: 37px; width: 37px; height: 37px; }
+            .cert-gallery { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
+            .cert-thumb { height: 130px; }
+            .cert-label { min-height: 59px; padding: 8px; font-size: .8rem; }
+            .theme-btn { top: 70px; left: 10px; width: 41px; height: 41px; }
+            #topBtn { left: 10px; bottom: 13px; width: 43px; height: 43px; }
         }
-        .cert-thumb:hover { border-color: var(--secondary); transform: scale(1.03); }
-        .cert-label { margin-top: 10px; font-weight: 700; font-size: 0.9rem; color: var(--text); }
-
-        #loadMoreBtn {
-            display: block; margin: 30px auto 0; padding: 15px 40px;
-            background: var(--secondary); color: white; border: none;
-            border-radius: 50px; font-weight: 800; font-family: 'Cairo';
-            cursor: pointer; box-shadow: 0 5px 15px rgba(59, 130, 246, 0.4);
+        @media (max-width: 360px) {
+            .cert-gallery { grid-template-columns: 1fr; }
+            nav a { font-size: .78rem; }
         }
-
-        /* المودال */
-        .modal {
-            display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.95);
-            z-index: 3000; align-items: center; justify-content: center; padding: 20px;
-        }
-        .modal img { max-width: 100%; max-height: 90vh; border-radius: 10px; }
-        .close-modal { position: absolute; top: 20px; right: 30px; color: white; font-size: 40px; cursor: pointer; }
-
-        footer { background: #0f172a; color: white; padding: 60px 20px; text-align: center; }
-        .social-row { display: flex; justify-content: center; gap: 20px; margin-bottom: 25px; }
-        .social-link {
-            width: 60px; height: 60px; border-radius: 18px; background: rgba(255,255,255,0.05);
-            display: flex; align-items: center; justify-content: center; color: white;
-            font-size: 25px; text-decoration: none; transition: 0.3s;
-        }
-        .social-link:hover { background: var(--secondary); transform: translateY(-10px); }
-
-        .profile-text { text-align: justify; font-size: 1.1rem; }
-
-        #topBtn { display: none; }
-
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-
-        @media (max-width: 768px) {
-            header h1 { font-size: 2rem; }
-            .card { padding: 25px; }
-            nav a span { display: none; }
-        }
+        @media (prefers-reduced-motion: reduce) { *,*::before,*::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; } }
     </style>
 </head>
 <body>
-
-<button type="button" class="f-btn theme-btn" title="تبديل الثيم" onclick="toggleTheme()"><i class="fas fa-moon"></i></button>
-<button type="button" id="topBtn" class="f-btn" title="العودة للأعلى" onclick="scrollToTop()"><i class="fas fa-arrow-up"></i></button>
-
-<nav>
+<a class="skip-link" href="#about">انتقل إلى محتوى السيرة الذاتية</a>
+<button type="button" class="f-btn theme-btn" title="تبديل الثيم" aria-label="تبديل الثيم" onclick="toggleTheme()"><i class="fas fa-moon" aria-hidden="true"></i></button>
+<button type="button" id="topBtn" class="f-btn" title="العودة للأعلى" aria-label="العودة للأعلى" onclick="scrollToTop()"><i class="fas fa-arrow-up" aria-hidden="true"></i></button>
+<nav aria-label="التنقل بين أقسام السيرة الذاتية">
     <ul>
-        <li><a href="#about"><i class="fas fa-user"></i> <span>من أنا</span></a></li>
-        <li><a href="#info"><i class="fas fa-id-card"></i> <span>المعلومات</span></a></li>
-        <li><a href="#education"><i class="fas fa-graduation-cap"></i> <span>المؤهلات</span></a></li>
-        <li><a href="#experience"><i class="fas fa-briefcase"></i> <span>الخبرات</span></a></li>
-        <li><a href="#skills"><i class="fas fa-star"></i> <span>المهارات</span></a></li>
-        <li><a href="#certificates"><i class="fas fa-certificate"></i> <span>الشهادات</span></a></li>
+        <li><a href="#about"><i class="fas fa-user" aria-hidden="true"></i><span>من أنا</span></a></li>
+        <li><a href="#info"><i class="fas fa-id-card" aria-hidden="true"></i><span>المعلومات</span></a></li>
+        <li><a href="#education"><i class="fas fa-graduation-cap" aria-hidden="true"></i><span>المؤهلات</span></a></li>
+        <li><a href="#experience"><i class="fas fa-briefcase" aria-hidden="true"></i><span>الخبرات</span></a></li>
+        <li><a href="#skills"><i class="fas fa-star" aria-hidden="true"></i><span>المهارات</span></a></li>
+        <li><a href="#certificates"><i class="fas fa-certificate" aria-hidden="true"></i><span>الشهادات</span></a></li>
     </ul>
 </nav>
-
-<header>
-    <img src="azeez.jpeg" alt="عبد العزيز حفظ الله">
-    <h1>عبد العزيز حفظ الله</h1>
-    <div class="subtitle">كاتب حركة مخزون • منسق سلامة • أخصائي علاقات عامة</div>
+<header class="hero">
+    <div class="hero-inner">
+        <img class="portrait" src="azeez.jpeg" alt="عبد العزيز حفظ الله">
+        <h1>عبد العزيز حفظ الله</h1>
+        <p class="subtitle">كاتب حركة مخزون • منسق سلامة • أخصائي علاقات عامة</p>
+        <span class="hero-rule" aria-hidden="true"></span>
+    </div>
 </header>
-
-<div class="container">
-    <div class="card" id="about">
-        <div class="section-title"><i class="fas fa-quote-right"></i><h2>الملف الشخصي</h2></div>
+<main class="container">
+    <section class="card" id="about" aria-labelledby="about-title">
+        <div class="section-title"><i class="fas fa-quote-right" aria-hidden="true"></i><h2 id="about-title">الملف الشخصي</h2></div>
         <p class="profile-text">
             قائد متمرس في أعمال العقد الموحد بالشركة السعودية للطاقة، بخبرة تمتد لأكثر من 20 عامًا في إدارة المواقع والإشراف على تنفيذ الأعمال الهوائية والأرضية، إضافة إلى مشاريع الصيانة والتعزيز والإحلال. متمكن من نظم UDS و SAP في إدارة وإصدار ومتابعة بطاقات الأمن الصناعي بكفاءة عالية، مع قدرة على التعامل مع الأنظمة التشغيلية وفق أعلى معايير الجودة.
             أمتلك خبرة قوية في السلامة والصحة المهنية منذ عام 2018، مع قدرة عالية على تطبيق معايير السلامة والإشراف على فرق العمل لضمان بيئة عمل آمنة ومنظمة، والحد من المخاطر التشغيلية في المواقع الميدانية.
-            كما أمتلك معرفة جيدة في برمجة الويب (HTML وCSS وJavaScript) مما يعزز قدرتي على تطوير حلول تقنية بسيطة تدعم سير العمل. وأحمل شهادات مهنية معتمدة تشمل ISO 9001، و ISO 45001، و PMP، إضافة إلى شهادة NEBOSH العالمية وبرنامج العلاقات العامة المعتمد.
+            كما أمتلك معرفة جيدة في برمجة الويب (HTML وCSS وJavaScript) مما يعزز قدرتي على تطوير حلول تقنية بسيطة تدعم سير العمل. وتشمل المؤهلات والشهادات المعروضة ISO 9001 و ISO 45001، وشهادة NEBOSH العالمية، وبرنامج العلاقات العامة المعتمد. كما تتضمن الصور مشاركة في ندوة بعنوان «مقدمة إلى إدارة المشاريع الاحترافية باستخدام الذكاء الاصطناعي».
         </p>
-    </div>
-
-    <div class="card" id="info">
-        <div class="section-title"><i class="fas fa-id-badge"></i><h2>المعلومات الشخصية</h2></div>
+    </section>
+    <section class="card" id="info" aria-labelledby="info-title">
+        <div class="section-title"><i class="fas fa-id-badge" aria-hidden="true"></i><h2 id="info-title">المعلومات الشخصية</h2></div>
         <div class="grid-info">
             <div class="info-box"><i class="fas fa-phone"></i><label>الهاتف</label><strong>0508098650</strong></div>
             <div class="info-box"><i class="fas fa-envelope"></i><label>البريد الإلكتروني</label><strong>smahhafeth2010@gmail.com</strong></div>
             <div class="info-box"><i class="fas fa-map-marker-alt"></i><label>العنوان</label><strong>شقراء – الرياض – السعودية</strong></div>
         </div>
-    </div>
-
-    <div class="card" id="education">
-        <div class="section-title"><i class="fas fa-graduation-cap"></i><h2>المؤهلات العلمية والمهنية</h2></div>
+    </section>
+    <section class="card" id="education" aria-labelledby="education-title">
+        <div class="section-title"><i class="fas fa-graduation-cap" aria-hidden="true"></i><h2 id="education-title">المؤهلات العلمية والمهنية</h2></div>
         <div class="grid-info">
             <div class="info-box"><label>برنامج مهني</label><strong>العلاقات العامة (2026)</strong></div>
             <div class="info-box"><label>دبلوم</label><strong>كهرباء عامة</strong></div>
             <div class="info-box"><label>دبلوم</label><strong>علوم كمبيوتر</strong></div>
             <div class="info-box"><label>شهادة عالمية</label><strong>NEBOSH</strong></div>
             <div class="info-box"><label>شهادة معتمدة</label><strong>OSHA 30 Hours</strong></div>
-            <div class="info-box"><label>إدارة الجودة</label><strong>ISO 9001 & 45001</strong></div>
+            <div class="info-box"><label>إدارة الجودة</label><strong>ISO 9001 &amp; 45001</strong></div>
         </div>
-    </div>
-
-    <div class="card" id="experience">
-        <div class="section-title"><i class="fas fa-briefcase"></i><h2>الخبرات العملية</h2></div>
+    </section>
+    <section class="card" id="experience" aria-labelledby="experience-title">
+        <div class="section-title"><i class="fas fa-briefcase" aria-hidden="true"></i><h2 id="experience-title">الخبرات العملية</h2></div>
         <div class="grid-info">
-            <div class="info-box"><strong>مجموعة سدر</strong><br><label>2021 – الآن</label><span>منسق سلامة وكاتب حركة مخزون</span></div>
-            <div class="info-box"><strong>شركة برق العالمية</strong><br><label>2002 – 2021</label><span>مشرف مواقع وأعمال كهربائية</span></div>
-            <div class="info-box"><strong>شركة النملة</strong><br><label>2001 – 2002</label><span>فني كهرباء</span></div>
+            <article class="job-card"><strong class="job-company">مجموعة سدر</strong><time class="job-date" datetime="2021">2021 – الآن</time><span class="job-role">منسق سلامة وكاتب حركة مخزون</span></article>
+            <article class="job-card"><strong class="job-company">شركة برق العالمية</strong><time class="job-date">2002 – 2021</time><span class="job-role">مشرف مواقع وأعمال كهربائية</span></article>
+            <article class="job-card"><strong class="job-company">شركة النملة</strong><time class="job-date">2001 – 2002</time><span class="job-role">فني كهرباء</span></article>
         </div>
-    </div>
-
-    <div class="card" id="skills">
-        <div class="section-title"><i class="fas fa-star"></i><h2>المهارات والقدرات</h2></div>
+    </section>
+    <section class="card" id="skills" aria-labelledby="skills-title">
+        <div class="section-title"><i class="fas fa-star" aria-hidden="true"></i><h2 id="skills-title">المهارات والقدرات</h2></div>
         <div class="skills-list">
             <span class="skill-item">العلاقات العامة والتواصل</span>
             <span class="skill-item">استخراج بطاقات الامن الصناعي  (SAP)</span>
@@ -235,39 +194,36 @@
             <span class="skill-item">إعداد التقارير الفنية</span>
             <span class="skill-item">التحقيق في حوادث العمل</span>
         </div>
-    </div>
-
-    <div class="card" id="certificates">
-        <div class="section-title"><i class="fas fa-award"></i><h2>معرض الشهادات</h2></div>
+    </section>
+    <section class="card" id="certificates" aria-labelledby="certificates-title">
+        <div class="section-title"><i class="fas fa-award" aria-hidden="true"></i><h2 id="certificates-title">معرض الشهادات والبرامج</h2></div>
         <div class="cert-gallery" id="certGallery">
-            <div class="cert-item visible"><img src="Public Relations Program.jpeg" alt="Public Relations Program" class="cert-thumb"><p class="cert-label">Public Relations Program</p></div>
-            <div class="cert-item visible"><img src="nebosh.jpg" alt="NEBOSH" class="cert-thumb"><p class="cert-label">NEBOSH</p></div>
-            <div class="cert-item visible"><img src="OSHA.png" alt="OSHA" class="cert-thumb"><p class="cert-label">OSHA</p></div>
-            <div class="cert-item visible"><img src="ISO 45001.png" alt="ISO 45001" class="cert-thumb"><p class="cert-label">ISO 45001</p></div>
-            <div class="cert-item"><img src="9001.jpeg" alt="ISO 9001" class="cert-thumb"><p class="cert-label">ISO 9001</p></div>
-            <div class="cert-item"><img src="PMP.jpeg" alt="إدارة مشاريع PMP" class="cert-thumb"><p class="cert-label">إدارة مشاريع PMP</p></div>
-            <div class="cert-item"><img src="risk assessment.png" alt="تقييم المخاطر" class="cert-thumb"><p class="cert-label">تقييم المخاطر</p></div>
-            <div class="cert-item"><img src="Accidents.png" alt="التحقيق في الحوادث" class="cert-thumb"><p class="cert-label">التحقيق في الحوادث</p></div>
-            <div class="cert-item"><img src="computer.jpg" alt="دورة الكمبيوتر" class="cert-thumb"><p class="cert-label">دورة الكمبيوتر</p></div>
-            <div class="cert-item"><img src="safety.png" alt="السلامة المهنية" class="cert-thumb"><p class="cert-label">السلامة المهنية</p></div>
-            <div class="cert-item"><img src="distribution.png" alt="التوزيع الكهربائي" class="cert-thumb"><p class="cert-label">التوزيع الكهربائي</p></div>
-            <div class="cert-item"><img src="Thanks.png" alt="شهادة شكر" class="cert-thumb"><p class="cert-label">شهادة شكر</p></div>
-            <div class="cert-item"><img src="star.png" alt="شهادة تميز" class="cert-thumb"><p class="cert-label">شهادة تميز</p></div>
-            <div class="cert-item"><img src="Infection control.jpg" alt="التحكم في العدوى" class="cert-thumb"><p class="cert-label">التحكم في العدوى</p></div>
-            <div class="cert-item"><img src="certificate html.png" alt="HTML الأساسيات" class="cert-thumb"><p class="cert-label">HTML الأساسيات</p></div>
-            <div class="cert-item"><img src="certificate ux.png" alt="UI/UX تصميم" class="cert-thumb"><p class="cert-label">UI/UX تصميم</p></div>
-            <div class="cert-item"><img src="1234.png" alt="شهادة تدريب 1" class="cert-thumb"><p class="cert-label">شهادة تدريب 1</p></div>
-            <div class="cert-item"><img src="mmf.png" alt="شهادة تدريب 2" class="cert-thumb"><p class="cert-label">شهادة تدريب 2</p></div>
-                    </div>
-        <button id="loadMoreBtn" onclick="toggleCerts()">عرض كافة الشهادات (18)</button>
-    </div>
+            <div class="cert-item visible"><img src="Public Relations Program.jpeg" alt="Public Relations Program" class="cert-thumb" role="button" tabindex="0"><p class="cert-label">Public Relations Program</p></div>
+            <div class="cert-item visible"><img src="nebosh.jpg" alt="NEBOSH" class="cert-thumb" role="button" tabindex="0"><p class="cert-label">NEBOSH</p></div>
+            <div class="cert-item visible"><img src="OSHA.png" alt="OSHA 30 Hours" class="cert-thumb" role="button" tabindex="0"><p class="cert-label">OSHA 30 Hours</p></div>
+            <div class="cert-item visible"><img src="ISO 45001.png" alt="ISO 45001" class="cert-thumb" role="button" tabindex="0"><p class="cert-label">ISO 45001</p></div>
+            <div class="cert-item"><img src="9001.jpeg" alt="ISO 9001" class="cert-thumb" role="button" tabindex="0"><p class="cert-label">ISO 9001</p></div>
+            <div class="cert-item"><img src="PMP.jpeg" alt="مشاركة في ندوة: مقدمة إلى إدارة المشاريع الاحترافية باستخدام الذكاء الاصطناعي" class="cert-thumb" role="button" tabindex="0"><p class="cert-label">مشاركة في ندوة: مقدمة إلى إدارة المشاريع الاحترافية باستخدام الذكاء الاصطناعي</p></div>
+            <div class="cert-item"><img src="risk assessment.png" alt="تقييم المخاطر" class="cert-thumb" role="button" tabindex="0"><p class="cert-label">تقييم المخاطر</p></div>
+            <div class="cert-item"><img src="Accidents.png" alt="التحقيق في الحوادث" class="cert-thumb" role="button" tabindex="0"><p class="cert-label">التحقيق في الحوادث</p></div>
+            <div class="cert-item"><img src="computer.jpg" alt="دورة الكمبيوتر" class="cert-thumb" role="button" tabindex="0"><p class="cert-label">دورة الكمبيوتر</p></div>
+            <div class="cert-item"><img src="safety.png" alt="السلامة المهنية" class="cert-thumb" role="button" tabindex="0"><p class="cert-label">السلامة المهنية</p></div>
+            <div class="cert-item"><img src="distribution.png" alt="التوزيع الكهربائي" class="cert-thumb" role="button" tabindex="0"><p class="cert-label">التوزيع الكهربائي</p></div>
+            <div class="cert-item"><img src="Thanks.png" alt="شهادة شكر" class="cert-thumb" role="button" tabindex="0"><p class="cert-label">شهادة شكر</p></div>
+            <div class="cert-item"><img src="star.png" alt="شهادة تميز" class="cert-thumb" role="button" tabindex="0"><p class="cert-label">شهادة تميز</p></div>
+            <div class="cert-item"><img src="Infection control.jpg" alt="التحكم في العدوى" class="cert-thumb" role="button" tabindex="0"><p class="cert-label">التحكم في العدوى</p></div>
+            <div class="cert-item"><img src="certificate html.png" alt="HTML الأساسيات" class="cert-thumb" role="button" tabindex="0"><p class="cert-label">HTML الأساسيات</p></div>
+            <div class="cert-item"><img src="certificate ux.png" alt="UI/UX تصميم" class="cert-thumb" role="button" tabindex="0"><p class="cert-label">UI/UX تصميم</p></div>
+            <div class="cert-item"><img src="1234.png" alt="شهادة تدريب 1" class="cert-thumb" role="button" tabindex="0"><p class="cert-label">شهادة تدريب 1</p></div>
+            <div class="cert-item"><img src="mmf.png" alt="شهادة تدريب 2" class="cert-thumb" role="button" tabindex="0"><p class="cert-label">شهادة تدريب 2</p></div>
+        </div>
+        <button id="loadMoreBtn" type="button" aria-expanded="false" onclick="toggleCerts()">عرض كافة الشهادات والبرامج (18)</button>
+    </section>
+</main>
+<div id="modal" class="modal" role="dialog" aria-modal="true" aria-label="عرض صورة الشهادة" onclick="if(event.target===this) closeModal()">
+    <button type="button" class="close-modal" aria-label="إغلاق الصورة" onclick="closeModal()">&times;</button>
+    <img id="modalImg" alt="">
 </div>
-
-<div id="modal" class="modal" onclick="closeModal()">
-    <span class="close-modal">&times;</span>
-    <img id="modalImg">
-</div>
-
 <footer>
     <div class="social-row">
         <a href="https://wa.me/966508098650" class="social-link" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
@@ -276,51 +232,48 @@
     </div>
     <p>© <span id="year"></span> عبد العزيز حفظ الله - كافة الحقوق محفوظة</p>
 </footer>
-
 <script>
-    // تغيير الثيم
-    function toggleTheme(){
+    function toggleTheme() {
         document.body.classList.toggle('dark');
         const icon = document.querySelector('.theme-btn i');
         icon.className = document.body.classList.contains('dark') ? 'fas fa-sun' : 'fas fa-moon';
     }
-
-    // عرض الشهادات
     function toggleCerts() {
         const certs = document.querySelectorAll('.cert-item');
         const btn = document.getElementById('loadMoreBtn');
-        const isShowingAll = btn.innerText.includes("أقل");
-
+        const isShowingAll = btn.getAttribute('aria-expanded') === 'true';
         certs.forEach((cert, index) => {
-            if (index >= 4) {
-                cert.classList.toggle('visible');
-            }
+            if (index >= 4) cert.classList.toggle('visible', !isShowingAll);
         });
-
-        btn.innerText = isShowingAll ? "عرض كافة الشهادات (18)" : "عرض أقل";
+        btn.setAttribute('aria-expanded', String(!isShowingAll));
+        btn.textContent = isShowingAll ? 'عرض كافة الشهادات والبرامج (18)' : 'عرض أقل';
     }
-
-    // المودال
     const modal = document.getElementById('modal');
     const modalImg = document.getElementById('modalImg');
+    function showCertificate(img) {
+        modalImg.src = img.src;
+        modalImg.alt = img.alt;
+        modal.classList.add('open');
+        document.body.style.overflow = 'hidden';
+        document.querySelector('.close-modal').focus();
+    }
     document.querySelectorAll('.cert-thumb').forEach(img => {
-        img.onclick = function() {
-            modal.style.display = "flex";
-            modalImg.src = this.src;
-        }
+        img.addEventListener('click', () => showCertificate(img));
+        img.addEventListener('keydown', event => {
+            if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); showCertificate(img); }
+        });
     });
-
-    function closeModal() { modal.style.display = "none"; }
-
-    // زر الصعود
-    window.onscroll = function() {
-        const btn = document.getElementById('topBtn');
-        btn.style.display = (window.scrollY > 400) ? "flex" : "none";
-    };
-
-    function scrollToTop(){ window.scrollTo({top:0, behavior:'smooth'}); }
+    function closeModal() {
+        modal.classList.remove('open');
+        modalImg.removeAttribute('src');
+        document.body.style.overflow = '';
+    }
+    document.addEventListener('keydown', event => { if (event.key === 'Escape' && modal.classList.contains('open')) closeModal(); });
+    window.addEventListener('scroll', () => {
+        document.getElementById('topBtn').style.display = window.scrollY > 400 ? 'grid' : 'none';
+    }, { passive: true });
+    function scrollToTop() { window.scrollTo({ top: 0, behavior: 'smooth' }); }
     document.getElementById('year').textContent = new Date().getFullYear();
 </script>
-
 </body>
 </html>
