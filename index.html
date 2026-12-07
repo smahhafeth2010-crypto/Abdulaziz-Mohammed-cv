@@ -79,7 +79,7 @@
         .job-card { position: relative; padding: 19px 22px 18px 18px; border: 1px solid var(--line); border-radius: 14px; background: var(--paper); }
         .job-card::before { content: ''; position: absolute; right: -1px; top: 19px; bottom: 19px; width: 3px; border-radius: 5px; background: var(--teal); }
         .job-company { display: block; color: var(--ink); font-size: 1.12rem; font-weight: 800; }
-        .job-date { display: block; margin: 2px 0 5px; color: var(--blue); font-size: .94rem; font-weight: 800; direction: rtl; }
+        .job-date { display: block; margin: 2px 0 5px; color: var(--blue); font-size: .94rem; font-weight: 800; direction: ltr; unicode-bidi: isolate; }
         .job-role { display: block; color: var(--text); font-weight: 600; }
         .skills-list { display: flex; flex-wrap: wrap; gap: 10px; }
         .skill-item { display: inline-flex; align-items: center; padding: 8px 14px; border: 1px solid color-mix(in srgb,var(--blue) 28%,var(--line)); border-radius: 999px; background: color-mix(in srgb,var(--blue) 8%,var(--card)); color: var(--ink); font-size: .91rem; font-weight: 700; }
@@ -285,4 +285,3 @@
 </script>
 </body>
 </html>
-
