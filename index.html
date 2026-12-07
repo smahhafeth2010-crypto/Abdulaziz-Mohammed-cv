@@ -89,6 +89,9 @@
         .cert-thumb { width: 100%; height: 166px; display: block; object-fit: cover; background: var(--paper); cursor: zoom-in; transition: transform .25s, filter .25s; }
         .cert-thumb:hover { transform: scale(1.025); filter: saturate(1.08); }
         .cert-label { min-height: 54px; margin: 0; padding: 10px 12px; display: grid; place-items: center; color: var(--text); text-align: center; font-size: .88rem; font-weight: 700; line-height: 1.6; }
+        .cert-extra { margin-top: 14px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--paper); }
+        .cert-extra h3 { margin: 0 0 6px; color: var(--ink); font-size: .95rem; }
+        .cert-extra ul { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 0; padding: 0 18px 0 0; color: var(--muted); font-size: .84rem; }
         #loadMoreBtn { display: block; margin: 23px auto 0; padding: 10px 21px; border: 0; border-radius: 999px; background: var(--navy); color: #fff; font: inherit; font-size: .9rem; font-weight: 800; cursor: pointer; transition: background .2s, transform .2s; }
         #loadMoreBtn:hover { transform: translateY(-1px); background: var(--blue); }
         .modal { display: none; position: fixed; inset: 0; z-index: 3000; align-items: center; justify-content: center; padding: 22px; background: rgba(5,13,23,.94); }
@@ -202,22 +205,27 @@
             <div class="cert-item visible"><img src="nebosh.jpg" alt="NEBOSH" class="cert-thumb" role="button" tabindex="0"><p class="cert-label">NEBOSH</p></div>
             <div class="cert-item visible"><img src="OSHA.png" alt="OSHA 30 Hours" class="cert-thumb" role="button" tabindex="0"><p class="cert-label">OSHA 30 Hours</p></div>
             <div class="cert-item visible"><img src="ISO 45001.png" alt="ISO 45001" class="cert-thumb" role="button" tabindex="0"><p class="cert-label">ISO 45001</p></div>
-            <div class="cert-item"><img src="9001.jpeg" alt="ISO 9001" class="cert-thumb" role="button" tabindex="0"><p class="cert-label">ISO 9001</p></div>
             <div class="cert-item"><img src="PMP.jpeg" alt="مشاركة في ندوة: مقدمة إلى إدارة المشاريع الاحترافية باستخدام الذكاء الاصطناعي" class="cert-thumb" role="button" tabindex="0"><p class="cert-label">مشاركة في ندوة: مقدمة إلى إدارة المشاريع الاحترافية باستخدام الذكاء الاصطناعي</p></div>
-            <div class="cert-item"><img src="risk assessment.png" alt="تقييم المخاطر" class="cert-thumb" role="button" tabindex="0"><p class="cert-label">تقييم المخاطر</p></div>
-            <div class="cert-item"><img src="Accidents.png" alt="التحقيق في الحوادث" class="cert-thumb" role="button" tabindex="0"><p class="cert-label">التحقيق في الحوادث</p></div>
             <div class="cert-item"><img src="computer.jpg" alt="دورة الكمبيوتر" class="cert-thumb" role="button" tabindex="0"><p class="cert-label">دورة الكمبيوتر</p></div>
-            <div class="cert-item"><img src="safety.png" alt="السلامة المهنية" class="cert-thumb" role="button" tabindex="0"><p class="cert-label">السلامة المهنية</p></div>
-            <div class="cert-item"><img src="distribution.png" alt="التوزيع الكهربائي" class="cert-thumb" role="button" tabindex="0"><p class="cert-label">التوزيع الكهربائي</p></div>
             <div class="cert-item"><img src="Thanks.png" alt="شهادة شكر" class="cert-thumb" role="button" tabindex="0"><p class="cert-label">شهادة شكر</p></div>
             <div class="cert-item"><img src="star.png" alt="شهادة تميز" class="cert-thumb" role="button" tabindex="0"><p class="cert-label">شهادة تميز</p></div>
             <div class="cert-item"><img src="Infection control.jpg" alt="التحكم في العدوى" class="cert-thumb" role="button" tabindex="0"><p class="cert-label">التحكم في العدوى</p></div>
             <div class="cert-item"><img src="certificate html.png" alt="HTML الأساسيات" class="cert-thumb" role="button" tabindex="0"><p class="cert-label">HTML الأساسيات</p></div>
             <div class="cert-item"><img src="certificate ux.png" alt="UI/UX تصميم" class="cert-thumb" role="button" tabindex="0"><p class="cert-label">UI/UX تصميم</p></div>
-            <div class="cert-item"><img src="1234.png" alt="شهادة تدريب 1" class="cert-thumb" role="button" tabindex="0"><p class="cert-label">شهادة تدريب 1</p></div>
             <div class="cert-item"><img src="mmf.png" alt="شهادة تدريب 2" class="cert-thumb" role="button" tabindex="0"><p class="cert-label">شهادة تدريب 2</p></div>
         </div>
-        <button id="loadMoreBtn" type="button" aria-expanded="false" onclick="toggleCerts()">عرض كافة الشهادات والبرامج (18)</button>
+        <div class="cert-extra" aria-labelledby="cert-extra-title">
+            <h3 id="cert-extra-title">عناصر إضافية</h3>
+            <ul>
+                <li>ISO 9001</li>
+                <li>تقييم المخاطر</li>
+                <li>التحقيق في الحوادث</li>
+                <li>السلامة المهنية</li>
+                <li>التوزيع الكهربائي</li>
+                <li>شهادة تدريب 1</li>
+            </ul>
+        </div>
+        <button id="loadMoreBtn" type="button" aria-expanded="false" onclick="toggleCerts()">عرض كافة الشهادات والبرامج (12)</button>
     </section>
 </main>
 <div id="modal" class="modal" role="dialog" aria-modal="true" aria-label="عرض صورة الشهادة" onclick="if(event.target===this) closeModal()">
@@ -246,7 +254,7 @@
             if (index >= 4) cert.classList.toggle('visible', !isShowingAll);
         });
         btn.setAttribute('aria-expanded', String(!isShowingAll));
-        btn.textContent = isShowingAll ? 'عرض كافة الشهادات والبرامج (18)' : 'عرض أقل';
+        btn.textContent = isShowingAll ? 'عرض كافة الشهادات والبرامج (12)' : 'عرض أقل';
     }
     const modal = document.getElementById('modal');
     const modalImg = document.getElementById('modalImg');
@@ -277,3 +285,4 @@
 </script>
 </body>
 </html>
+
